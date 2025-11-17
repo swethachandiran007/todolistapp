@@ -1,47 +1,3 @@
-/*import React, { useState } from 'react'
-import {Routes,Route} from 'react-router-dom'
-import Login from './Login'
-import Sidebar from './Sidebar'
-import TodoPage from './TodoPage'
-import './App.css'
-
-function App() {
-
-
-  return (
-    <>
-      <Routes>
-        <Route path='/' element={<Login/>}/>
-        <Route path='/TodoPage' element={<TodoPage/>}>
-        </Route>
-      </Routes>
-        
-    </>
-  )
-}
-
-export default App*/
-
-/*import React, { useState } from "react";
-import Login from "./Login";
-import TodoPage from "./TodoPage";
-
-function App() {
-  const [user, setUser] = useState(null);
-
-  const handleLogin = (username) => {
-    setUser(username);
-  };
-
-  return (
-    <div>
-      {user ? <TodoPage username={user} /> : <Login onLogin={handleLogin} />}
-    </div>
-  );
-}
-
-export default App;*/
-
 import React, { useState } from "react";
 import Login from "./Login";
 import TodoPage from "./TodoPage";
@@ -56,7 +12,7 @@ function App() {
   const handleLogin = (username) => {
     setUser(username);
   };
-//conditional rendering----------
+//conditional rendering
   if (!user) {
     return <Login onLogin={handleLogin} />;
   }

@@ -1,94 +1,3 @@
-/*import React, { useState } from "react";
-import "./CalendarPage.css";
-
-function CalendarPage() {
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [markedDates, setMarkedDates] = useState([]);
-
-  const month = currentDate.getMonth();
-  const year = currentDate.getFullYear();
-
-  // Generate all days for this month
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const firstDay = new Date(year, month, 1).getDay();
-
-  const days = [];
-  for (let i = 0; i < firstDay; i++) days.push(null); // blank days
-  for (let d = 1; d <= daysInMonth; d++) days.push(d);
-
-  const monthNames = [
-    "January","February","March","April","May","June",
-    "July","August","September","October","November","December",
-  ];
-
-  const handleMarkDate = (day) => {
-    const dateString = `${year}-${month + 1}-${day}`;
-    if (markedDates.includes(dateString)) {
-      setMarkedDates(markedDates.filter((d) => d !== dateString));
-    } else {
-      setMarkedDates([...markedDates, dateString]);
-    }
-  };
-
-  const changeMonth = (offset) => {
-    setCurrentDate(new Date(year, month + offset, 1));
-  };
-
-  return (
-    <div className="calendar-container">
-      <h1>📅 Mark Important Dates</h1>
-*/
-      //{/* Month Navigation */}
-      /*<div className="month-nav">
-        <button onClick={() => changeMonth(-1)}>◀</button>
-        <h2>{monthNames[month]} {year}</h2>
-        <button onClick={() => changeMonth(1)}>▶</button>
-      </div>
-*/
-      //{/* Calendar Grid */}
-     /* <div className="calendar-grid">
-        {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((day) => (
-          <div key={day} className="day-header">{day}</div>
-        ))}
-        {days.map((day, i) =>
-          day ? (
-            <div
-              key={i}
-              className={`day-cell ${
-                markedDates.includes(`${year}-${month + 1}-${day}`)
-                  ? "marked"
-                  : ""
-              }`}
-              onClick={() => handleMarkDate(day)}
-            >
-              {day}
-            </div>
-          ) : (
-            <div key={i} className="empty-cell"></div>
-          )
-        )}
-      </div>
-*/
-      //{/* Marked Dates List */}
-      /*<div className="marked-list">
-        <h3>⭐ Marked Dates</h3>
-        {markedDates.length === 0 ? (
-          <p>No important dates marked yet.</p>
-        ) : (
-          <ul>
-            {markedDates.map((d, i) => (
-              <li key={i}>{d}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export default CalendarPage;*/
-
-
 import React, { useState } from "react";
 import "./CalendarPage.css";
 
@@ -113,6 +22,9 @@ function CalendarPage() {
   const daysInMonth = getDaysInMonth(currentMonth, currentYear);
 
   const handlePrev = () => {
+
+
+
     if (currentMonth === 0) {
       setCurrentMonth(11);
       setCurrentYear(currentYear - 1);
@@ -133,6 +45,8 @@ function CalendarPage() {
   };
 
   const handleSaveNote = () => {
+    
+
     if (selectedDate) {
       setNotes({ ...notes, [selectedDate]: input });
       setInput("");
@@ -180,7 +94,7 @@ function CalendarPage() {
 
       {selectedDate && (
         <div className="note-section">
-          <h3>🗓 {selectedDate}</h3>
+          <h3>🗒️ {selectedDate}</h3>
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
